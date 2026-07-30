@@ -1,0 +1,28 @@
+# Streamlit secrets
+.streamlit/secrets.toml
+.streamlit/secrets.toml.backup
+
+# Python bytecode
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Audio, archives, and transcript output directories & files
+meeting audio/
+meeting transcripts/
+zips/
+data/
+temp_*/
+*.mp3
+*.aac
+*.zip
+*.wav
+merge_audio.sh
+
+# Ignore downloaded/generated text transcripts (but keep packages.txt and requirements.txt)
+*.txt
+!requirements.txt
+!packages.txt
+
+# OS files
+.DS_Store
