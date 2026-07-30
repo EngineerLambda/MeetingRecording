@@ -20,7 +20,7 @@ st.set_page_config(page_title="Meeting Transcriber", page_icon="🎙️", layout
 
 # Authentication Check
 st.sidebar.header("🔒 Authentication")
-expected_key = transcriber.get_secret("APP_ACCESS_KEY", "L4M3D4")
+expected_key = transcriber.get_secret("APP_ACCESS_KEY", "")
 user_key = st.sidebar.text_input("Enter Access Key", type="password", help="Enter the secret key to unlock the application.")
 
 if user_key != expected_key:

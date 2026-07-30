@@ -13,7 +13,7 @@ def get_secret(key, default=""):
 
 def transcribe_deepgram(audio_bytes, mimetype="audio/mp3"):
     api_key = get_secret("DEEPGRAM_API_KEY", "")
-    if not api_key or api_key == "1bce09f1aec84385c2879c667e65b28a2a2bcb7f_placeholder":
+    if not api_key or api_key == "your_deepgram_api_key_here":
         raise Exception("DEEPGRAM_API_KEY is not set in .streamlit/secrets.toml or environment.")
         
     url = "https://api.deepgram.com/v1/listen?diarize=true&punctuate=true&utterances=true&model=nova-3"

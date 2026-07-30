@@ -36,8 +36,8 @@ A Streamlit web application that takes multitrack Discord meeting archives (like
 3. Select your GitHub repository, branch (`main`), and main file path (`app.py`).
 4. **Before clicking Deploy**, click on **Advanced settings...** -> **Secrets**, and paste your API keys in TOML format:
    ```toml
-   APP_ACCESS_KEY = "L4M3D4"
-   DEEPGRAM_API_KEY = "1bce09f1aec84385c2879c667e65b28a2a2bcb7f"
+   APP_ACCESS_KEY = "your_access_key_here"
+   DEEPGRAM_API_KEY = "your_deepgram_api_key_here"
    GROQ_API_KEY = "your_groq_api_key_here"
    ```
 5. Click **Deploy!**
