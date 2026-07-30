@@ -16,6 +16,16 @@ def format_time(seconds):
     secs = seconds % 60
     return f"{minutes} minute{'s' if minutes != 1 else ''} and {secs:.2f} seconds"
 
+def get_ffmpeg_path():
+    exe = shutil.which("ffmpeg")
+    if exe:
+        return exe
+    try:
+        import imageio_ffmpeg
+        return imageio_ffmpeg.get_ffmpeg_exe()
+    except Exception:
+        return "ffmpeg"
+
 st.set_page_config(page_title="Meeting Transcriber", page_icon="🎙️", layout="wide")
 
 # Authentication Check
@@ -33,10 +43,10 @@ st.sidebar.header("⚙️ Configuration")
 engine_choice = st.sidebar.selectbox(
     "Transcription Engine",
     [
-        "Groq Whisper (Individual Craig Tracks - Recommended)",
-        "Deepgram Nova-3 (Combined Audio & Diarization)"
+        "Deepgram Nova-3 (Combined Audio & Diarization - Recommended)",
+        "Groq Whisper (Individual Craig Tracks)"
     ],
-    help="Groq Whisper transcribes each individual .aac track from Craig Bot in parallel, completely avoiding timeouts and providing 100% accurate speaker names. Deepgram Nova-3 transcribes the merged audio file."
+    help="Deepgram Nova-3 transcribes the merged audio file with native AI diarization. Groq Whisper transcribes each individual .aac track from Craig Bot in parallel."
 )
 
 st.title("🎙️ Automated Meeting Merging & Transcription")
@@ -84,7 +94,7 @@ if uploaded_file is not None:
                     num_files = len(aac_files)
                     
                     # Build ffmpeg command (Voice Optimized: 16kHz, mono, 32k bitrate)
-                    ffmpeg_args = ["ffmpeg", "-y"]
+                    ffmpeg_args = [get_ffmpeg_path(), "-y"]
                     for file in aac_files:
                         ffmpeg_args.extend(["-i", file])
                     

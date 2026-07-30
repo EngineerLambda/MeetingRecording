@@ -5,8 +5,8 @@ A Streamlit web application that takes multitrack Discord meeting archives (like
 ## ✨ Features
 
 - **Dual Transcription Engines**:
-  - **Groq Whisper (Recommended for Craig Archives)**: Transcribes each individual `.aac` user track in parallel using `whisper-large-v3`, completely eliminating API timeouts and using the `.aac` filenames (Discord usernames) as 100% accurate speaker labels.
-  - **Deepgram Nova-3**: Transcribes the merged `.mp3` file with native AI diarization.
+  - **Deepgram Nova-3 (Default)**: Transcribes the merged `.mp3` file with native AI diarization.
+  - **Groq Whisper**: Transcribes each individual `.aac` user track in parallel using `whisper-large-v3`, completely eliminating API timeouts and using the `.aac` filenames (Discord usernames) as 100% accurate speaker labels.
 - **100% Stateless Architecture**: No audio or transcript files are ever saved to the server's disk! All processing happens in ephemeral memory/temporary directories that vanish immediately after processing.
 - **Automated Audio Merging**: Under the hood, the app uses `ffmpeg` (`amix` filter) to merge multi-track audio into a clean, voice-optimized (16kHz, mono, 32kbps) `.mp3` file.
 - **Instant Browser Downloads**: Provides direct UI download buttons for both the transcript (`.txt`) and the merged audio (`.mp3`).
